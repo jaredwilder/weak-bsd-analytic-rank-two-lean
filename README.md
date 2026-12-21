@@ -4,7 +4,7 @@
 
 An elliptic curve has a rank, which measures how many independent rational points it has, and an L-function, which is built by counting its points modulo each prime. The weak Birch and Swinnerton-Dyer conjecture says the L-function vanishes at s = 1 to exactly the order of the rank. This repository proves that statement for 21 specific curves, checked by the Lean 4 kernel.
 
-Six of the curves have rank two. The theorems of Gross–Zagier and Kolyvagin settle the question when the L-function vanishes to order zero or one. At order two there is no general theorem to call on, so each rank-two proof here computes its own exact certificate.
+Six of the curves have rank two. The theorems of Gross–Zagier and Kolyvagin settle the question when the L-function vanishes to order zero or one. Those theorems do not reach order two, so each rank-two proof here computes its own exact certificate.
 
 The statement proved is `WeakBSD` from Google DeepMind's [formal-conjectures](https://github.com/google-deepmind/formal-conjectures). Each curve theorem has no hypotheses and depends only on Lean's three standard axioms: `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -76,9 +76,11 @@ To see what a theorem rests on, run `#print axioms` on it. The E5 and E13 files 
 
 Files sit at the paths they have in the working repository, 5,223 Lean files in all. They include earlier attempts and work in progress, so use the tables above to find the finished theorems.
 
-## What is open
+## Where this stands
 
-The conjecture for every elliptic curve is open. An attempt at the full strong conjecture over ℚ is in [`solve/strongbsd/`](solve/strongbsd), and its [status note](solve/strongbsd/fullbsd-20261212/STATE.md) lists each step that is still missing. The next curves in this program are n = 457 and n = 761, where the rank is already proved to be exactly two.
+The rank-two proofs here date from 2 and 3 December 2026. On 19 December 2026, OpenAI released a [general proof with a Lean formalization](https://github.com/openai/math/blob/main/lean/docs/386.md) of the rank statement for every elliptic curve over ℚ. The proofs here are separate from it and work one curve at a time.
+
+The strong form of the conjecture, which also predicts the leading coefficient, is open in general. An attempt at it over ℚ is in [`solve/strongbsd/`](solve/strongbsd), and its [status note](solve/strongbsd/fullbsd-20261212/STATE.md) lists each step that is still missing. The next curves in this program are n = 457 and n = 761, where the rank is already proved to be exactly two.
 
 ## Credits
 
