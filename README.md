@@ -8,6 +8,8 @@ Six of the curves have rank two. The theorems of Gross–Zagier and Kolyvagin se
 
 The statement proved is `WeakBSD` from Google DeepMind's [formal-conjectures](https://github.com/google-deepmind/formal-conjectures). Each curve theorem has no hypotheses and depends only on Lean's three standard axioms: `propext`, `Classical.choice` and `Quot.sound`.
 
+The [curve register](docs/CURVE_RECEIPTS.md) links every curve to its proof and to the saved Lean output for it.
+
 ## The 21 curves
 
 ### Rank two
@@ -58,7 +60,7 @@ The order of vanishing and the rank are then both two, which is the conjecture f
 | `Rat_weakBSD_of_modularity1_rank` | Weak BSD for any elliptic curve over ℚ, from two stated inputs: modularity, and analytic order equal to rank | [FullProofS105.lean](solve/gapiso/whole/FullProofS105.lean) |
 | `fc_modularity_false` | A proof that the `modularityConjecture` statement in the pinned formal-conjectures commit is false as written for every curve over ℚ. The theorem above uses a corrected version. | [FullProofS105.lean](solve/gapiso/whole/FullProofS105.lean) |
 
-Fourteen research packages, with 203 modules, sit in [`evidence/`](evidence). They cover Euler factors and base change over ℚ(√−31), the discriminant −31 class field, arithmetic Frobenius, and maps built from eta quotients. The [CM31 global product](evidence/bsd-cm31-global-product-20261204) and [exact class field](evidence/bsd-cm31-exact-class-field-20261205) packages are good places to start.
+Fourteen research packages, with 203 modules, sit in [`evidence/`](evidence). They cover Euler factors and base change over ℚ(√−31), the discriminant −31 class field, arithmetic Frobenius, and maps built from eta quotients. The [research atlas](docs/RESEARCH_ATLAS.md) describes them all. The [CM31 global product](evidence/bsd-cm31-global-product-20261204) and [exact class field](evidence/bsd-cm31-exact-class-field-20261205) packages are good places to start.
 
 ## Checking the proofs
 
@@ -76,7 +78,7 @@ Files sit at the paths they have in the working repository, 5,223 Lean files in 
 
 ## What is open
 
-The conjecture for every elliptic curve is open. The next curves in this program are n = 457 and n = 761, where the rank is already proved to be exactly two.
+The conjecture for every elliptic curve is open. An attempt at the full strong conjecture over ℚ is in [`solve/strongbsd/`](solve/strongbsd), and its [status note](solve/strongbsd/fullbsd-20261212/STATE.md) lists each step that is still missing. The next curves in this program are n = 457 and n = 761, where the rank is already proved to be exactly two.
 
 ## Credits
 
