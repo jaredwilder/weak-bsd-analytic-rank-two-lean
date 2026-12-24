@@ -10,6 +10,8 @@ The statement proved is `WeakBSD` from Google DeepMind's [formal-conjectures](ht
 
 The [curve register](docs/CURVE_RECEIPTS.md) links every curve to its proof and to the saved Lean output for it.
 
+**The full program is in [weak-bsd-analytic-rank-two](https://github.com/jaredwilder/weak-bsd-analytic-rank-two).** It holds these 21 curve theorems and the work on the strong conjecture: for every elliptic curve over ℚ, the Lean kernel proves that the strong Birch and Swinnerton-Dyer conjecture is equivalent to the arithmetic of one rational number, and the whole theorem compiles in one Lean file whose single open goal is the formula itself.
+
 ## The 21 curves
 
 ### Rank two
@@ -80,7 +82,14 @@ Files sit at the paths they have in the working repository, 5,223 Lean files in 
 
 The rank-two proofs here date from 2 and 3 December 2026. On 19 December 2026, OpenAI released a [general proof with a Lean formalization](https://github.com/openai/math/blob/main/lean/docs/386.md) of the rank statement for every elliptic curve over ℚ. The proofs here are separate from it and work one curve at a time.
 
-The strong form of the conjecture, which also predicts the leading coefficient, is open in general. An attempt at it over ℚ is in [`solve/strongbsd/`](solve/strongbsd), and its [status note](solve/strongbsd/fullbsd-20261212/STATE.md) lists each step that is still missing. The next curves in this program are n = 457 and n = 761, where the rank is already proved to be exactly two.
+The strong form of the conjecture also predicts the leading coefficient, and it is open in general. This program's work on it is in the main repository, [weak-bsd-analytic-rank-two](https://github.com/jaredwilder/weak-bsd-analytic-rank-two):
+
+- **Strong BSD over ℚ is equivalent to its arithmetic core.** Three theorems, with no hypotheses and Lean's three standard axioms, prove for every elliptic curve over ℚ that the strong conjecture holds exactly when the leading coefficient over the period and regulator is a rational number with the predicted valuation at finitely many primes.
+- **The whole theorem from four named statements.** The kernel derives the full formula for every curve from four statements, three of them published or proved for many primes, with 0 errors.
+- **The whole theorem in one file.** A single 4,242-line proof of the frozen statement has one kernel error, at the formula itself. Analytic continuation, order of vanishing equal to the rank, finiteness of Sha and every local fact are proved inside it.
+- **For every elliptic curve over ℚ:** $L(E,1)$ equals the modular symbol of the curve's newform, with Hecke's integral, the Manin identity and Manin–Drinfeld integrality, all kernel-checked.
+
+The folder [`solve/strongbsd/`](solve/strongbsd) here holds the earlier route of 10 to 12 December 2026. The next curves in the weak-BSD program are n = 457 and n = 761, where the rank is already proved to be exactly two.
 
 ## Credits
 
